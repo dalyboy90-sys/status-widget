@@ -1,0 +1,16 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Testing cache
+.pytest_cache/
+
+# OS / Editor junk
+.DS_Store
+.vscode/
