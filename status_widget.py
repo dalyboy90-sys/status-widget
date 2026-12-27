@@ -9,7 +9,8 @@ def evaluate_entry(minutes, note):
     flags = []
     if minutes < 10:
         flags.append("short_session")
-    if not note:
+    cleaned_note = note.strip() if isinstance(note, str) else ""
+    if not cleaned_note:
         flags.append("missing_note")
     return flags
 
