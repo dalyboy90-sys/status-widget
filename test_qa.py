@@ -48,3 +48,18 @@ def test_print_summary_counts_sessions_and_flags(tmp_path, capsys):
     assert "Summary: 3 logged session(s), 40 total minute(s), 2 flagged." in output
     assert "short_session=2" in output
     assert "missing_note=1" in output
+def test_print_summary_skips_blank_and_corrupt_lines(tmp_path, capsys):
+    log_file = tmp_path / "status_log.jsonl"
+    log_file.write_text(
+        "\n"
+        "not valid json\n"
+        '{"minutes": 10, "flags": ["short_session"]}\n'
+        "   \n",
+        encoding="utf-8",
+    )
+
+    print_summary(str(log_file))
+    output = capsys.readouterr().out
+
+    assert "Summary: 1 logged session(s), 10 total minute(s), 1 flagged." in output
+    assert "short_session=1" in output
