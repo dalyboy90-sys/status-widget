@@ -3,7 +3,7 @@ import json
 import pytest
 
 from status_widget import evaluate_entry, print_summary
-def test_print_summary_counts_sessions_and_flags(tmp_path, capsys)
+def test_print_summary_counts_sessions_and_flags(tmp_path, capsys):
 
 def test_evaluate_entry_flags_short_session():
     flags = evaluate_entry(5, "Solid progress")
